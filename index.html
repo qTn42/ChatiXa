@@ -1,0 +1,77 @@
+index.html
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChatiXa - Deux intelligences</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #10152b;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #202b50;
+}
+h1 {
+  font-size: 42px;
+  color: #63d9ff;
+}
+main {
+  padding: 35px 15px;
+}
+.chat {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+  background: #202b50;
+  border-radius: 18px;
+}
+input {
+  width: 65%;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+}
+button {
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #42c8ee;
+  cursor: pointer;
+}
+#response {
+  margin-top: 20px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🤖 ChatiXa</h1>
+  <p>Deux intelligences, deux univers, un futur commun.</p>
+</header>
+<main>
+  <h2>Bienvenue sur ChatiXa !</h2>
+  <p>Découvre un nouvel univers d'intelligence artificielle.</p>
+  <div class="chat">
+    <h2>💬 Discute avec ChatiXa</h2>
+    <input id="message" placeholder="Écris ton message...">
+    <button onclick="envoyer()">Envoyer</button>
+    <p id="response"></p>
+  </div>
+</main>
+<script>
+function envoyer() {
+  const message = document.getElementById("message").value;
+  if (!message.trim()) return;
+  document.getElementById("response").textContent =
+    "Bienvenue sur ChatiXa ! Ton message : " + message;
+}
+</script>
+</body>
+</html>

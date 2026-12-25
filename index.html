@@ -7,146 +7,427 @@ index.html
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ChatiXa</title>
 <style>
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+:root {
+  --bg:#10111c;
+  --panel:#191a2b;
+  --panel2:#22243a;
+  --purple:#875cff;
+  --text:#f5f3ff;
+  --muted:#9999b5;
+}
+* {box-sizing:border-box}
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #10152b;
-  color: white;
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  height:100vh;
+  display:flex;
+  overflow:hidden;
 }
-header {
-  background: #202b50;
-  padding: 25px 15px;
-  text-align: center;
+button,input {font:inherit}
+button {cursor:pointer}
+.sidebar {
+  width:270px;
+  background:var(--panel);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  border-right:1px solid #303047;
 }
-header h1 {
-  color: #63d9ff;
-  font-size: 42px;
-  margin: 12px;
+.logo {
+  font-size:27px;
+  font-weight:bold;
+  margin-bottom:25px;
+  color:#b79aff;
 }
-nav {
-  background: #17213d;
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px 8px;
-  position: sticky;
-  top: 0;
-  z-index: 10;
+.logo span {color:white}
+.new-chat {
+  background:var(--purple);
+  border:0;
+  color:white;
+  padding:13px;
+  border-radius:12px;
+  margin-bottom:20px;
 }
-nav a {
-  color: white;
-  text-decoration: none;
-  padding: 12px;
-  border-radius: 9px;
-  background: #26375e;
+.section {
+  color:var(--muted);
+  font-size:12px;
+  margin-bottom:10px;
 }
-nav a:hover {
-  background: #32bfe9;
-  color: #10152b;
+#chatList {overflow-y:auto;flex:1}
+.chat-item {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding:10px;
+  border-radius:9px;
+  margin-bottom:5px;
 }
-main {
-  max-width: 850px;
-  margin: auto;
-  padding: 25px 15px;
+.chat-item.active,.chat-item:hover {background:var(--panel2)}
+.chat-name {
+  flex:1;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:14px;
+  cursor:pointer;
 }
-section {
-  padding: 35px 20px;
-  margin: 25px 0;
-  background: #202b50;
-  border-radius: 18px;
-  text-align: center;
+.menu-button {
+  background:transparent;
+  color:#aaa;
+  border:0;
+  font-size:20px;
 }
-h2 { color: #63d9ff; }
-button {
-  background: #42c8ee;
-  border: none;
-  border-radius: 9px;
-  padding: 12px 18px;
-  cursor: pointer;
-  font-size: 16px;
+.chat-menu {
+  position:absolute;
+  right:12px;
+  background:#292a42;
+  border:1px solid #44445c;
+  border-radius:10px;
+  padding:5px;
+  z-index:5;
 }
-input {
-  padding: 13px;
-  border: none;
-  border-radius: 9px;
-  width: 65%;
-  max-width: 400px;
+.chat-menu button {
+  display:block;
+  background:none;
+  color:white;
+  border:0;
+  padding:9px 14px;
+  width:100%;
+  text-align:left;
 }
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #aab9d5;
+.chat-menu button:hover {background:#41415c}
+.profile {
+  border-top:1px solid #33334a;
+  padding-top:15px;
+  color:var(--muted);
+  font-size:13px;
+}
+.main {
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.topbar {
+  height:65px;
+  border-bottom:1px solid #303047;
+  display:flex;
+  align-items:center;
+  padding:0 22px;
+  font-weight:bold;
+}
+.topbar span {color:#b79aff}
+.messages {
+  flex:1;
+  overflow-y:auto;
+  padding:30px 16px;
+}
+.welcome {
+  text-align:center;
+  margin:12vh auto 0;
+  max-width:500px;
+}
+.welcome h1 {font-size:35px}
+.welcome h1 span {color:#a88aff}
+.welcome p {color:var(--muted);line-height:1.6}
+.message {
+  max-width:760px;
+  margin:0 auto 22px;
+  display:flex;
+  flex-direction:column;
+}
+.bubble {
+  padding:14px 17px;
+  border-radius:17px;
+  line-height:1.6;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.user {align-items:flex-end}
+.user .bubble {
+  background:#7048d8;
+  border-bottom-right-radius:5px;
+}
+.bot .bubble {
+  background:var(--panel2);
+  border-bottom-left-radius:5px;
+}
+.time {
+  font-size:11px;
+  color:var(--muted);
+  margin:5px 5px 0;
+}
+.composer-area {
+  padding:15px 20px 22px;
+  max-width:850px;
+  width:100%;
+  margin:auto;
+}
+.composer {
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  padding:10px;
+  border:1px solid #41415d;
+  background:var(--panel);
+  border-radius:17px;
+}
+.composer textarea {
+  flex:1;
+  resize:none;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  padding:9px;
+  max-height:150px;
+  min-height:40px;
+}
+.send {
+  border:0;
+  border-radius:12px;
+  background:var(--purple);
+  color:white;
+  padding:12px 16px;
+}
+.disclaimer {
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:10px;
+}
+@media(max-width:650px) {
+  .sidebar {width:75px;padding:12px 7px}
+  .logo {font-size:17px;text-align:center}
+  .logo span,.new-chat .label,.section,.chat-name,.profile {display:none}
+  .new-chat {font-size:22px;padding:12px 5px}
+  .chat-item {justify-content:center;padding:12px 3px}
+  .menu-button {display:none}
+  .topbar {padding:0 14px}
 }
 </style>
 </head>
 <body>
 
-<header id="accueil">
-  <h1>🤖 ChatiXa</h1>
-  <p>Deux intelligences, deux univers, un futur commun.</p>
-</header>
+<aside class="sidebar">
+  <div class="logo">Chati<span>Xa</span></div>
+  <button class="new-chat" onclick="newChat()">＋ <span class="label">Nouvelle discussion</span></button>
+  <div class="section">HISTORIQUE</div>
+  <div id="chatList"></div>
+  <div class="profile">🤖 ChatiXa · Assistant IA</div>
+</aside>
 
-<nav>
-  <a href="#accueil">🏠 Accueil</a>
-  <a href="#discussions">💬 Discussions</a>
-  <a href="#ia">🤖 Les IA</a>
-  <a href="#parametres">⚙️ Paramètres</a>
-</nav>
-
-<main>
-
-<section>
-  <h2>Bienvenue sur ChatiXa !</h2>
-  <p>Découvre un nouvel univers d'intelligence artificielle.</p>
-  <p>Un espace où les intelligences peuvent se rencontrer.</p>
-</section>
-
-<section id="discussions">
-  <h2>💬 Discussions</h2>
-  <p>Bienvenue dans l'espace de discussion ChatiXa.</p>
-  <input id="message" placeholder="Écris ton message...">
-  <button onclick="envoyer()">Envoyer</button>
-  <p id="response"></p>
-</section>
-
-<section id="ia">
-  <h2>🤖 Les intelligences artificielles</h2>
-  <p>Découvre les différentes IA de notre univers.</p>
-  <p>ChatGPT · Claude · Gemini · Mistral · iXa</p>
-  <p>De nouvelles IA arriveront bientôt !</p>
-</section>
-
-<section id="parametres">
-  <h2>⚙️ Paramètres</h2>
-  <p>Personnalisation de ChatiXa.</p>
-  <button onclick="changerTheme()">Changer le thème</button>
-</section>
-
+<main class="main">
+  <header class="topbar">✦ <span>ChatiXa</span></header>
+  <section class="messages" id="messages">
+    <div class="welcome" id="welcome">
+      <h1>Bonjour, bienvenue sur <span>ChatiXa</span> !</h1>
+      <p>Deux intelligences, deux univers, un futur commun.</p>
+      <p>Que souhaites-tu faire aujourd'hui ?</p>
+    </div>
+  </section>
+  <div class="composer-area">
+    <div class="composer">
+      <textarea id="prompt" rows="1" placeholder="Écris ton message..."></textarea>
+      <button class="send" onclick="sendMessage()">➤</button>
+    </div>
+    <div class="disclaimer">ChatiXa peut parfois faire des erreurs. Vérifie les informations importantes.</div>
+  </div>
 </main>
 
-<footer>
-  <p>© 2026 ChatiXa</p>
-  <p>Deux intelligences, deux univers, un futur commun.</p>
-</footer>
-
 <script>
-function envoyer() {
-  const message = document.getElementById("message").value;
-  if (!message.trim()) return;
-  document.getElementById("response").textContent =
-    "Ton message : " + message;
-  document.getElementById("message").value = "";
+const API_URL = "/api/chat";
+
+let chats = JSON.parse(localStorage.getItem("chatixa_chats") || "[]");
+let activeId = null;
+
+function save() {
+  localStorage.setItem("chatixa_chats", JSON.stringify(chats));
 }
 
-function changerTheme() {
-  document.body.style.background =
-    document.body.style.background === "rgb(16, 21, 43)"
-    ? "#26375e" : "#10152b";
+function currentChat() {
+  return chats.find(c => c.id === activeId);
 }
+
+function newChat() {
+  const chat = {
+    id: Date.now().toString(),
+    title: "Nouvelle discussion",
+    messages: []
+  };
+  chats.unshift(chat);
+  activeId = chat.id;
+  save();
+  render();
+  document.getElementById("prompt").focus();
+}
+
+function openChat(id) {
+  activeId = id;
+  render();
+}
+
+function renameChat(id) {
+  const chat = chats.find(c => c.id === id);
+  if (!chat) return;
+  const name = prompt("Nouveau nom :", chat.title);
+  if (name && name.trim()) {
+    chat.title = name.trim();
+    save();
+    render();
+  }
+}
+
+function deleteChat(id) {
+  if (!confirm("Supprimer cette conversation ?")) return;
+  chats = chats.filter(c => c.id !== id);
+  if (activeId === id) activeId = null;
+  save();
+  render();
+}
+
+function showMenu(event, id) {
+  event.stopPropagation();
+  document.querySelectorAll(".chat-menu").forEach(e => e.remove());
+
+  const menu = document.createElement("div");
+  menu.className = "chat-menu";
+  menu.innerHTML = `
+    <button onclick="renameChat('${id}')">✏️ Renommer</button>
+    <button onclick="deleteChat('${id}')">🗑️ Supprimer</button>
+  `;
+  event.currentTarget.parentElement.appendChild(menu);
+  document.addEventListener("click", () => menu.remove(), {once:true});
+}
+
+function render() {
+  const list = document.getElementById("chatList");
+  list.innerHTML = "";
+
+  chats.forEach(chat => {
+    const item = document.createElement("div");
+    item.className = "chat-item" + (chat.id === activeId ? " active" : "");
+
+    const name = document.createElement("div");
+    name.className = "chat-name";
+    name.textContent = "💬 " + chat.title;
+    name.onclick = () => openChat(chat.id);
+
+    const button = document.createElement("button");
+    button.className = "menu-button";
+    button.textContent = "⋯";
+    button.onclick = event => showMenu(event, chat.id);
+
+    item.append(name, button);
+    list.appendChild(item);
+  });
+
+  const area = document.getElementById("messages");
+  area.innerHTML = "";
+
+  const chat = currentChat();
+
+  if (!chat || !chat.messages.length) {
+    area.innerHTML = `
+      <div class="welcome">
+        <h1>Bonjour, bienvenue sur <span>ChatiXa</span> !</h1>
+        <p>Deux intelligences, deux univers, un futur commun.</p>
+        <p>Que souhaites-tu faire aujourd'hui ?</p>
+      </div>`;
+    return;
+  }
+
+  chat.messages.forEach(message => {
+    const wrapper = document.createElement("div");
+    wrapper.className = "message " + message.role;
+
+    const bubble = document.createElement("div");
+    bubble.className = "bubble";
+    bubble.textContent = message.content;
+
+    const time = document.createElement("div");
+    time.className = "time";
+    time.textContent = message.time;
+
+    wrapper.append(bubble, time);
+    area.appendChild(wrapper);
+  });
+
+  area.scrollTop = area.scrollHeight;
+}
+
+function addMessage(role, content) {
+  const chat = currentChat();
+  chat.messages.push({
+    role,
+    content,
+    time: new Date().toLocaleTimeString("fr-FR", {
+      hour:"2-digit",
+      minute:"2-digit"
+    })
+  });
+  save();
+  render();
+}
+
+async function sendMessage() {
+  const input = document.getElementById("prompt");
+  const text = input.value.trim();
+  if (!text) return;
+
+  if (!activeId) newChat();
+
+  const chat = currentChat();
+  if (chat.title === "Nouvelle discussion") {
+    chat.title = text.slice(0, 30);
+  }
+
+  input.value = "";
+  addMessage("user", text);
+
+  const button = document.querySelector(".send");
+  button.disabled = true;
+  button.textContent = "…";
+
+  try {
+    const response = await fetch(API_URL, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        query:text,
+        user:"chatixa-user",
+        conversation_id:""
+      })
+    });
+
+    if (!response.ok) throw new Error("Connexion indisponible");
+
+    const data = await response.json();
+    const answer = data.answer || data.message;
+
+    if (!answer) throw new Error("Réponse vide");
+
+    addMessage("bot", answer);
+
+  } catch (error) {
+    addMessage("bot",
+      "La connexion à l'intelligence artificielle n'est pas encore configurée. Il faut connecter le serveur ChatiXa à Dify pour recevoir les réponses.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "➤";
+  }
+}
+
+document.getElementById("prompt").addEventListener("keydown", event => {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+render();
 </script>
-
 </body>
 </html>

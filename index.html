@@ -413,7 +413,7 @@ async function sendMessage() {
 
   } catch (error) {
     addMessage("bot",
-      "La connexion à l'intelligence artificielle n'est pas encore configurée. Il faut connecter le serveur ChatiXa à Dify pour recevoir les réponses.");
+      "Impossible de contacter ChatiXa pour le moment. Réessaie plus tard.");
   } finally {
     button.disabled = false;
     button.textContent = "➤";

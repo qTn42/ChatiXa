@@ -198,6 +198,52 @@ button {cursor:pointer}
   font-size:11px;
   margin-top:10px;
 }
+  .auth-screen {
+  position:fixed;
+  inset:0;
+  z-index:20;
+  background:var(--bg);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+.auth-screen.open {
+  display:flex;
+}
+.auth-card {
+  width:100%;
+  max-width:420px;
+  background:var(--panel);
+  border:1px solid #383851;
+  border-radius:20px;
+  padding:28px;
+}
+.auth-card h1 {
+  text-align:center;
+  color:#b79aff;
+}
+.auth-card input {
+  width:100%;
+  padding:13px;
+  margin:8px 0 16px;
+  border-radius:10px;
+  border:1px solid #41415d;
+  background:var(--panel2);
+  color:white;
+}
+.auth-card button {
+  width:100%;
+  padding:13px;
+  border:0;
+  border-radius:10px;
+  background:var(--purple);
+  color:white;
+}
+.auth-back {
+  margin-top:15px;
+  background:transparent !important;
+}
 @media(max-width:650px) {
   .sidebar {width:75px;padding:12px 7px}
   .logo {font-size:17px;text-align:center}
@@ -429,5 +475,80 @@ document.getElementById("prompt").addEventListener("keydown", event => {
 
 render();
 </script>
+  
+<style>
+.login-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 8, 25, 0.96);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  font-family: Arial, sans-serif;
+}
+.login-card {
+  background: #17172d;
+  color: white;
+  padding: 32px;
+  border-radius: 20px;
+  width: 85%;
+  max-width: 380px;
+  text-align: center;
+  border: 1px solid #704bff;
+  box-shadow: 0 0 30px #4930a855;
+}
+.login-card h1 {
+  color: #a58aff;
+}
+.login-card input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  margin: 9px 0;
+  border-radius: 9px;
+  border: 1px solid #555;
+  background: #252540;
+  color: white;
+}
+.login-card button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 9px;
+  background: linear-gradient(90deg,#704bff,#398cff);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+.login-card p {
+  color: #aaa;
+  font-size: 13px;
+}
+</style>
+
+<div class="login-overlay" id="chatiXaLogin">
+  <div class="login-card">
+    <h1>✦ ChatiXa</h1>
+    <p>Deux intelligences, deux univers, un futur commun.</p>
+
+    <h2>Bienvenue !</h2>
+    <p>Connecte-toi à ton compte ChatiXa.</p>
+
+    <input type="email" placeholder="Adresse e-mail">
+    <input type="password" placeholder="Mot de passe">
+
+    <button onclick="alert('La connexion sera bientôt disponible !')">
+      Se connecter
+    </button>
+
+    <p>Pas encore de compte ?</p>
+    <button onclick="alert('L’inscription arrive bientôt !')">
+      Créer un compte
+    </button>
+  </div>
+</div>
+
 </body>
 </html>
